@@ -7,6 +7,7 @@
 실행: python3 tools/check_subpath.py
 """
 import json
+import os
 import shutil
 import socket
 import subprocess
@@ -44,7 +45,8 @@ def main():
     base = f"http://127.0.0.1:{port}/{SUB}/"
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch()
+            exe = os.environ.get("CHROME_PATH") or None
+            b = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2,
                                 has_touch=True, locale="ko-KR")
             page = ctx.new_page()

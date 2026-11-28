@@ -4,7 +4,7 @@
 (() => {
   'use strict';
 
-  const KEY = 'tokyo-board:v1';
+  const KEY = 'tokyo-board:v2';
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -191,8 +191,8 @@
       .map((it, i) => ({ it, i }))
       .filter(({ it }) => (it.day || 'pre') === day)
       .sort((a, b) => {
-        const ta = a.it.time || '99:99';
-        const tb = b.it.time || '99:99';
+        const ta = a.it.time || '00:00';
+        const tb = b.it.time || '00:00';
         return ta === tb ? a.i - b.i : ta < tb ? -1 : 1;
       });
   }

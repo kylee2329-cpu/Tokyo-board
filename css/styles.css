@@ -59,6 +59,7 @@ ul { padding: 0; list-style: none; }
 .summary__title { font-size: 25px; line-height: 1.15; letter-spacing: -.02em; margin-top: 2px; }
 .summary__dates { font-size: 13.5px; color: #cfdcf7; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .summary__dates span { color: #8ea7d8; }
+.summary__dates span.summary__span { margin-left: 6px; padding-left: 7px; border-left: 1px solid rgba(142, 167, 216, .45); }
 
 .dday {
   flex: none;

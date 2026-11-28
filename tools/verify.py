@@ -9,6 +9,7 @@
 실행: python3 tools/verify.py
 """
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -80,15 +81,32 @@ def run_desktop(browser, base):
     page.wait_for_selector(".dday__num")
     check("PC: 제목 표기 (Wellness Tokyo)", page.inner_text(".summary__title").strip() == "Wellness Tokyo",
           page.inner_text(".summary__title"))
-    check("PC: 기간 표기", "2026.12.09" in page.inner_text(".summary__dates") and "12.13" in page.inner_text(".summary__dates"),
+    check("PC: 기간 표기", "2026.12.10" in page.inner_text(".summary__dates") and "12.12" in page.inner_text(".summary__dates"),
           page.inner_text(".summary__dates"))
     dday = page.inner_text(".dday__num").strip()
     check("PC: D-day 계산", dday.startswith("D-") or dday.startswith("DAY"), dday)
+    # 2026-12-10 기준 D-day (검증일 기준으로 계산해 기대값을 만든다)
+    import datetime as _dt
+    left = (_dt.date(2026, 12, 10) - _dt.date.today()).days
+    want = f"D-{left}" if left > 0 else ("DAY 1" if left == 0 else None)
+    if want:
+        check(f"PC: D-day 기준일 2026-12-10 ({want})", dday == want, dday)
+    chips = page.locator("#daychips .daychip")
+    labels = chips.all_inner_texts()
+    check("PC: Day 칩 4개 (출국 전·12/10·12/11·12/12)", chips.count() == 4, labels)
+    check("PC: 출국 전 칩 ~12/9", "출국 전" in labels[0] and "12/9" in labels[0], labels[0] if labels else "")
+    check("PC: 12/10 목 · 출국/전시", "12/10" in labels[1] and "출국" in labels[1], labels[1] if len(labels) > 1 else "")
+    check("PC: 12/11 금 · 전시/미팅", "12/11" in labels[2] and "미팅" in labels[2], labels[2] if len(labels) > 2 else "")
+    check("PC: 12/12 토 · 귀국", "12/12" in labels[3] and "귀국" in labels[3], labels[3] if len(labels) > 3 else "")
+    check("PC: 옛 12/09·12/13 칩 없음",
+          "12/09" not in " ".join(labels) and "12/13" not in " ".join(labels), labels)
     check("PC: 날씨 칩", "℃" in page.inner_text(".chip--weather"), page.inner_text(".chip--weather"))
     check("PC: 환율 칩", "원" in page.inner_text(".chip--fx"), page.inner_text(".chip--fx"))
     page.click("#btn-forecast")
-    check("PC: 참고 날씨 펼치기", page.is_visible("#forecast") and page.locator(".forecast__row").count() == 5,
+    check("PC: 참고 날씨 펼치기", page.is_visible("#forecast") and page.locator(".forecast__row").count() == 3,
           page.locator(".forecast__row").count())
+    fdates = page.locator(".forecast__date").all_inner_texts()
+    check("PC: 날씨 표 12/10~12/12", fdates == ["12/10(수)", "12/11(목)", "12/12(금)"], fdates)
     shot(page, "01-pc-overview.png")
 
     # 2. 탭 전환 5개
@@ -248,6 +266,8 @@ def run_desktop(browser, base):
         page.wait_for_selector(".summary__title", timeout=8000)
         offline_ok = page.inner_text(".summary__title").strip() == "Wellness Tokyo"
         check("PC: 오프라인 재열기 (SW 캐시)", offline_ok, page.title())
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
         shot(page, "12-pc-offline.png")
         page.click('.tab[data-tab="packing"]')
         page.wait_for_timeout(150)
@@ -335,7 +355,7 @@ def run_mobile(browser, base):
     # 일정 추가 (모바일)
     page.click('.tab[data-tab="schedule"]')
     page.wait_for_timeout(150)
-    page.click('.daychip[data-day="2026-12-09"]')
+    page.click('.daychip[data-day="2026-12-12"]')
     page.wait_for_timeout(150)
     page.fill("#schedule-title", "모바일에서 추가한 일정")
     page.click('#schedule-form button[type="submit"]')
@@ -348,7 +368,7 @@ def run_mobile(browser, base):
     page.reload(wait_until="load")
     page.wait_for_selector(".dday__num")
     page.click('.tab[data-tab="schedule"]')
-    page.click('.daychip[data-day="2026-12-09"]')
+    page.click('.daychip[data-day="2026-12-12"]')
     page.wait_for_timeout(200)
     titles = page.locator("#schedule-list .list__title").all_inner_texts()
     check("MOBILE: 새로고침 후 유지", any("모바일에서 추가한 일정" in t for t in titles), titles[:5])
@@ -368,7 +388,8 @@ def main():
     server = serve(port)
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            exe = os.environ.get("CHROME_PATH") or None
+            browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
             run_desktop(browser, base)
             run_mobile(browser, base)
             browser.close()

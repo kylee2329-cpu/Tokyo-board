@@ -7,13 +7,14 @@
  *  · Gmail 2026-11-24 민영 부대표 배지 메일: 등록 ID 59989668
  *  · 구글 캘린더: 학점은행제 기말고사 12/10~12/13, 13주차 마감 12/6, 14주차 마감 12/13
  *  · 환율: exchangerate-api (2026-11-28 00:02 UTC) 1JPY = 8.37487 KRW
- *  · 날씨: Apple Weather, 도쿄 아리아케 2026-11-28 23:35 JST / 작년 12/9~13 실측
+ *  · 날씨: Apple Weather, 도쿄 아리아케 2026-11-28 23:35 JST / 작년 12/10~12 실측
+ *  · 출장 일정: 2026.12.10(목)~12.12(토) 2박 3일 — 사용자 정정 (종전 12/9~13안 폐기)
  */
 
 const BOARD_META = {
   title: 'Wellness Tokyo',
-  start: '2026-12-09',
-  end: '2026-12-13',
+  start: '2026-12-10',
+  end: '2026-12-12',
   venue: '도쿄빅사이트 아리아케 GYM-EX',
   venueAddress: '도쿄도 고토구 아리아케 3-11-1 (135-0063)',
   venueAccess: '유리카모메 도쿄빅사이트역 도보 3분 · 린카이선 국제전시장역 도보 7분',
@@ -29,13 +30,11 @@ const WEATHER = {
   cond: '대체로 맑음',
   humidity: 69,
   wind: '서풍 19km/h',
-  /* 작년 같은 날 실제 날씨 (Apple Weather 실측) */
+  /* 작년 같은 날 실제 날씨 (Apple Weather 실측) — 출장 3일 */
   lastYear: [
-    { date: '12/09', wd: '화', cond: '구름 조금', hi: 13, lo: 8, pop: 0 },
     { date: '12/10', wd: '수', cond: '맑음', hi: 13, lo: 5, pop: 0 },
     { date: '12/11', wd: '목', cond: '구름 조금', hi: 16, lo: 6, pop: 0 },
-    { date: '12/12', wd: '금', cond: '바람', hi: 11, lo: 4, pop: 0 },
-    { date: '12/13', wd: '토', cond: '진눈깨비', hi: 9, lo: 3, pop: 72 }
+    { date: '12/12', wd: '금', cond: '바람', hi: 11, lo: 4, pop: 0 }
   ],
   attribution: '&#xF8FF; Weather'
 };
@@ -47,44 +46,39 @@ const FX = {
 };
 
 const DAYS = [
-  { key: 'pre', label: '출국 전', sub: '~12/8' },
-  { key: '2026-12-09', label: '12/09', sub: '수 · 출국' },
-  { key: '2026-12-10', label: '12/10', sub: '목 · 전시' },
-  { key: '2026-12-11', label: '12/11', sub: '금 · 전시' },
-  { key: '2026-12-12', label: '12/12', sub: '토' },
-  { key: '2026-12-13', label: '12/13', sub: '일 · 귀국' }
+  { key: 'pre', label: '출국 전', sub: '~12/9' },
+  { key: '2026-12-10', label: '12/10', sub: '목 · 출국/전시' },
+  { key: '2026-12-11', label: '12/11', sub: '금 · 전시/미팅' },
+  { key: '2026-12-12', label: '12/12', sub: '토 · 귀국' }
 ];
 
 const SEED = {
-  version: 1,
+  version: 2,
   fx: { ratePer100: FX.ratePer100, updated: FX.updated },
   schedule: [
     { day: 'pre', time: '', title: '학점은행제 기말고사 — 출국 전에 응시 가능한 과목 먼저 보기 (12/10~13과 겹침)', done: false },
     { day: 'pre', time: '', title: '레노버 노트북에 범용공동인증서 설치·시험 환경 점검 (등록 PC 2대, 남은 슬롯 1대)', done: false },
     { day: 'pre', time: '', title: '12/6(일) 13주차 강의 출석 마감', done: false },
-    { day: 'pre', time: '', title: '항공권·숙소 예약 → 예약·패스 탭에 입력', done: false },
+    { day: 'pre', time: '', title: '항공권(12/10 출국)·숙소(12/10~12/12 2박) 예약 → 예약·패스 탭에 입력', done: false },
+    { day: 'pre', time: '', title: '배지 참관일 확인 — 12/11 마지막 날 입장 가능한지 주최 측에 문의', done: false },
     { day: 'pre', time: '', title: 'eSIM 준비 · 돼지코(A타입 100V) · 배지 PDF A4 컬러 인쇄', done: false },
     { day: 'pre', time: '', title: '엔화 환전 · 스이카/교통권 결제 수단 확인', done: false },
 
-    { day: '2026-12-09', time: '', title: '출국 — 인천 → 도쿄 (항공편·시간 미정)', done: false },
-    { day: '2026-12-09', time: '', title: '입국 심사 · 숙소 체크인 (숙소 미정)', done: false },
-    { day: '2026-12-09', time: '10:00', title: 'Wellness Tokyo 참관 1일차 — 도착 시간에 맞춰 입장 (10:00~17:00)', done: false },
-    { day: '2026-12-09', time: '', title: '저녁: 기말고사 응시 시간 확보 (과목당 60분)', done: false },
-
-    { day: '2026-12-10', time: '10:00', title: 'Wellness Tokyo 참관 — 아리아케 GYM-EX (배지 지참)', done: false },
+    { day: '2026-12-10', time: '', title: '출국 — 인천 → 도쿄 (오전 출발 · 항공편·시간 미정)', done: false },
+    { day: '2026-12-10', time: '', title: '입국 심사 · 숙소 체크인 (짐 맡기고 바로 전시장으로)', done: false },
+    { day: '2026-12-10', time: '10:00', title: 'Wellness Tokyo 2026 Day 2 참관 — 아리아케 GYM-EX (10:00~17:00, 배지 지참)', done: false },
     { day: '2026-12-10', time: '13:00', title: '관심 부스 상담 · 명함 교환 (스킨케어·이너뷰티·안티에이징)', done: false },
     { day: '2026-12-10', time: '17:00', title: '전시 마감 · 자료 정리', done: false },
-    { day: '2026-12-10', time: '', title: '기말고사 응시 (1과목 이상)', done: false },
+    { day: '2026-12-10', time: '21:00', title: '기말고사 응시 시간 확보 (과목당 60분)', done: false },
 
-    { day: '2026-12-11', time: '', title: 'Wellness Tokyo 3일차 — 필요 시 재방문 / 후속 미팅', done: false },
-    { day: '2026-12-11', time: '', title: '기말고사 응시', done: false },
+    { day: '2026-12-11', time: '10:00', title: 'Wellness Tokyo 2026 마지막 날 — 참관 · 바이어/부스 미팅 (10:00~17:00)', done: false },
+    { day: '2026-12-11', time: '14:00', title: '관심 기업 후속 미팅 · 회사 소개서 전달', done: false },
+    { day: '2026-12-11', time: '20:00', title: '기말고사 응시 (과목당 60분)', done: false },
 
-    { day: '2026-12-12', time: '', title: '기말고사 남은 과목 응시', done: false },
-    { day: '2026-12-12', time: '', title: '짐 정리 · 귀국 준비 (배지·자료·영수증 정리)', done: false },
-
-    { day: '2026-12-13', time: '', title: '귀국 — 도쿄 → 인천 (항공편·시간 미정)', done: false },
-    { day: '2026-12-13', time: '', title: '14주차 강의 출석 마감', done: false },
-    { day: '2026-12-13', time: '23:00', title: '기말고사 입장 마감 — 남은 과목 없도록 확인', done: false }
+    { day: '2026-12-12', time: '', title: '체크아웃 · 공항 이동 (짐은 프런트 보관)', done: false },
+    { day: '2026-12-12', time: '', title: '귀국 — 도쿄 → 인천 (항공편·시간 미정)', done: false },
+    { day: '2026-12-12', time: '', title: '배지·자료·영수증 정리', done: false },
+    { day: '2026-12-12', time: '', title: '⚠️ 귀국 후 12/13(일) 학점은행제 14주차 마감 · 기말고사 남은 과목 최종 마감 — 오늘 안에 정리', done: false }
   ],
   bookings: [
     {
@@ -94,7 +88,7 @@ const SEED = {
       fields: [
         { label: '구간', value: '인천 → 도쿄 (나리타/하네다 미정)' },
         { label: '항공사 · 편명', value: '' },
-        { label: '출발', value: '2026-12-09 · 시간 미정' },
+        { label: '출발', value: '2026-12-10 · 시간 미정 (오전)' },
         { label: '도착', value: '' }
       ],
       note: ''
@@ -106,7 +100,7 @@ const SEED = {
       fields: [
         { label: '구간', value: '도쿄 → 인천' },
         { label: '항공사 · 편명', value: '' },
-        { label: '출발', value: '2026-12-13 · 시간 미정' },
+        { label: '출발', value: '2026-12-12 · 시간 미정' },
         { label: '도착', value: '' }
       ],
       note: ''
@@ -118,8 +112,8 @@ const SEED = {
       fields: [
         { label: '숙소명', value: '' },
         { label: '주소', value: '' },
-        { label: '체크인', value: '2026-12-09' },
-        { label: '체크아웃', value: '2026-12-13' }
+        { label: '체크인', value: '2026-12-10' },
+        { label: '체크아웃', value: '2026-12-12' }
       ],
       note: '예약하면 여기에 예약번호·조식 여부·전시장까지 이동 시간을 적어 두세요.'
     },
@@ -129,22 +123,22 @@ const SEED = {
       resNo: 'WTKN6J83033516',
       fields: [
         { label: '등록자', value: 'Sunggun Lee / SSEOUL Co., Ltd.' },
-        { label: '참관', value: '2026-12-09(수) ~ 12-10(목)' },
+        { label: '참관', value: '등록 12/09(수)~12/10(목) → 12/10(목) 참관' },
         { label: '장소', value: '도쿄빅사이트 아리아케 GYM-EX' },
         { label: '로그인 ID', value: '83033516' }
       ],
-      note: '사전등록·배지 발급 완료. A4 컬러 인쇄해 배지홀더에 넣고 입장. 인쇄가 어려우면 마이페이지에서 QR을 열어 현장 배지 데스크에 보여주기. 마이페이지 비밀번호는 11/24 등록 안내 메일(regist@tsoint.jp)에 있습니다.'
+      note: '사전등록·배지 발급 완료. A4 컬러 인쇄해 배지홀더에 넣고 입장. 인쇄가 어려우면 마이페이지에서 QR을 열어 현장 배지 데스크에 보여주기. 마이페이지 비밀번호는 11/24 등록 안내 메일(regist@tsoint.jp)에 있습니다. ⚠️ 등록 참관기간이 12/9~12/10이라 12/11(마지막 날) 입장은 주최 측(overseas@tso-int.co.jp)에 확인이 필요합니다.'
     },
     {
       id: 'badge-min',
       title: '🎫 민영 부대표 배지',
       resNo: '59989668',
       fields: [
-        { label: '참관', value: '2026-12-09(수)' },
+        { label: '참관', value: '등록 12/09(수) — 12/10 참관 가능 여부 확인' },
         { label: '장소', value: '도쿄빅사이트 아리아케 GYM-EX' },
         { label: '배지 PDF', value: 'Wellness_Tokyo_2026_Visitor_Badge_Young_Min.pdf (11/24 메일 첨부)' }
       ],
-      note: '무료 동반 참관 등록 완료. 전용 배지 PDF를 A4 컬러로 인쇄해 지참.'
+      note: '무료 동반 참관 등록 완료. 전용 배지 PDF를 A4 컬러로 인쇄해 지참. ⚠️ 등록 참관일이 12/9(수)라서 12/10(목) 입장 가능 여부는 본인 배지 데스크에서 함께 확인하세요.'
     },
     {
       id: 'transit',
@@ -163,7 +157,7 @@ const SEED = {
       resNo: '',
       fields: [
         { label: '상품', value: '' },
-        { label: '개통일', value: '2026-12-09' },
+        { label: '개통일', value: '2026-12-10' },
         { label: '데이터', value: '' }
       ],
       note: '출국 전에 설치·QR 저장. 현지 도착 후 데이터 로밍 끄고 eSIM 켜기.'
