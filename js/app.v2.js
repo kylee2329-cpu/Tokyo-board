@@ -670,6 +670,16 @@
 
   // 서비스 워커 (상대 경로 — GitHub Pages 하위 경로에서도 동작)
   if ('serviceWorker' in navigator) {
+    // 새 버전이 제어를 가져오면 한 번만 자동 새로고침 (예전 캐시 화면이 남지 않도록)
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      try {
+        if (sessionStorage.getItem('sw-reloaded') === '1') return;
+        sessionStorage.setItem('sw-reloaded', '1');
+      } catch (e) { /* private mode */ }
+      location.reload();
+    });
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
     });

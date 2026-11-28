@@ -44,6 +44,7 @@
 - 모든 입력은 브라우저 `localStorage`(`tokyo-board:v2`)에만 저장됩니다. 서버 전송·외부 요청 없음.
   (`v1`은 12/9~13 일정 시드라 키를 올렸습니다. 예전 기기 데이터는 자동으로 이어받지 않습니다)
 - 기기를 바꾸려면 하단 `데이터 내보내기`로 JSON을 받아 두세요.
+- 새 버전 배포 시 파일명(`*.v2.*`)과 `sw.js` 캐시 버전을 함께 올립니다. 그래서 예전 서비스 워커 캐시가 남은 기기에서도 **첫 방문에 새 화면**이 뜨고, 새 워커가 제어를 넘겨받으면 한 번 자동 새로고침합니다.
 - 이미지 첨부는 최대 1100px / JPEG 0.72로 줄여 저장합니다.
 
 ## 로컬 실행
@@ -69,8 +70,8 @@ python3 tools/check_subpath.py   # /Tokyo-board/ 하위 경로에서 매니페�
 ## 구조
 
 ```
-index.html · manifest.webmanifest · sw.js
-css/styles.css · js/data.js(확인된 자료·기본값) · js/app.js(화면·저장)
+index.html · manifest.webmanifest · sw.js (파일명 v2 = 배포 즉시 캐시 무효화)
+css/styles.v2.css · js/data.v2.js(확인된 자료·기본값) · js/app.v2.js(화면·저장)
 assets/icon-*.png (tools/make_icons.py 로 생성)
 tools/verify.py (E2E) · screenshots/ (검증 산출물, git 제외)
 ```

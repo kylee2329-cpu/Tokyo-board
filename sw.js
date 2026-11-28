@@ -2,15 +2,15 @@
  * 앱 셸 전체를 미리 캐시한다. 외부 요청은 원래도 없으므로 오프라인에서 100% 그대로 동작.
  * 모든 경로는 sw.js 기준 상대 경로 → GitHub Pages /Tokyo-board/ 같은 하위 경로에서도 안전.
  */
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.2.0';
 const CACHE = `tokyo-board-${VERSION}`;
 
 const SHELL = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/data.js',
-  './js/app.js',
+  './css/styles.v2.css',
+  './js/data.v2.js',
+  './js/app.v2.js',
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
@@ -66,16 +66,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 그 밖의 정적 자원: 캐시 우선 + 뒤에서 갱신
+  // 그 밖의 정적 자원: 네트워크 우선 → 항상 최신 파일, 오프라인이면 캐시
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    const hit = await cache.match(req, { ignoreSearch: true });
-    const network = fetch(req).then((res) => {
-      if (res.ok) cache.put(req, res.clone()).catch(() => {});
+    try {
+      const res = await fetch(req);
+      if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
       return res;
-    }).catch(() => null);
-    if (hit) { network; return hit; }
-    const res = await network;
-    return res || Response.error();
+    } catch (e) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      return hit || Response.error();
+    }
   })());
 });
