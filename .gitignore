@@ -1,0 +1,7 @@
+# 검증 산출물
+screenshots/
+
+# 로컬 도구·OS
+.DS_Store
+__pycache__/
+*.pyc

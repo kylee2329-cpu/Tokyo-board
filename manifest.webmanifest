@@ -1,0 +1,26 @@
+{
+  "name": "도쿄 출장 보드 · Wellness Tokyo",
+  "short_name": "도쿄보드",
+  "description": "2026.12.09~12.13 Wellness Tokyo 도쿄 출장 원페이지 보드. 일정·예약·준비물·엔화 계산기·일본어 카드를 오프라인에서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#eef1f6",
+  "theme_color": "#0d1426",
+  "categories": ["travel", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "일정", "short_name": "일정", "url": "./?tab=schedule" },
+    { "name": "엔화 계산기", "short_name": "엔화", "url": "./?tab=fx" },
+    { "name": "일본어 카드", "short_name": "일본어", "url": "./?tab=phrases" }
+  ]
+}

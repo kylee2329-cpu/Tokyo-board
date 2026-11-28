@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>도쿄 출장 보드 · Wellness Tokyo 2026</title>
+<meta name="description" content="2026.12.09~12.13 Wellness Tokyo 도쿄 출장 원페이지 보드. 오프라인에서도 일정·예약·준비물·엔화 계산기·일본어 카드를 바로 씁니다." />
+<meta name="theme-color" content="#0d1426" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="assets/favicon.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="assets/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="도쿄 보드" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ── 상단 요약 카드 ───────────────────────────── -->
+<header class="summary" id="summary">
+  <div class="summary__sky" aria-hidden="true"></div>
+  <div class="summary__inner">
+    <div class="summary__head">
+      <div>
+        <p class="summary__kicker">TOKYO BUSINESS TRIP</p>
+        <h1 class="summary__title">Wellness Tokyo</h1>
+        <p class="summary__dates">2026.12.09<span>(수)</span> ~ 12.13<span>(일)</span></p>
+      </div>
+      <div class="dday" id="dday">
+        <span class="dday__num">–</span>
+        <span class="dday__label">D-day</span>
+      </div>
+    </div>
+
+    <div class="summary__chips">
+      <div class="chip chip--weather" id="chip-weather">
+        <span class="chip__icon" aria-hidden="true">🌤️</span>
+        <span class="chip__body">
+          <span class="chip__label">도쿄 아리아케</span>
+          <span class="chip__value">–</span>
+        </span>
+      </div>
+      <div class="chip chip--fx" id="chip-fx">
+        <span class="chip__icon" aria-hidden="true">💴</span>
+        <span class="chip__body">
+          <span class="chip__label">100엔</span>
+          <span class="chip__value">–</span>
+        </span>
+      </div>
+    </div>
+
+    <button class="summary__more" id="btn-forecast" type="button" aria-expanded="false">
+      참고 날씨 · 환율 기준 보기 <span aria-hidden="true">▾</span>
+    </button>
+    <div class="forecast" id="forecast" hidden>
+      <p class="forecast__line" id="forecast-now"></p>
+      <div class="forecast__table" id="forecast-table"></div>
+      <p class="forecast__note">
+        실제 예보는 출발 10일 전부터 나옵니다. 위 표는 <b>작년 같은 날 실제 날씨</b>(도쿄 아리아케)입니다.
+        <span id="forecast-attr"></span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ── 탭 ───────────────────────────────────────── -->
+<nav class="tabs" id="tabs" aria-label="보드 탭">
+  <button class="tab" data-tab="schedule" type="button" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span class="tab__label">일정</span></button>
+  <button class="tab" data-tab="bookings" type="button" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V4h8l10.6 9.4a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.6"/></svg><span class="tab__label">예약·패스</span></button>
+  <button class="tab" data-tab="packing" type="button" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18"/></svg><span class="tab__label">준비물</span></button>
+  <button class="tab" data-tab="fx" type="button" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8.5l4 4 4-4M12 12.5V17M9 13.6h6M9 16.4h6"/></svg><span class="tab__label">엔화</span></button>
+  <button class="tab" data-tab="phrases" type="button" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.2 8.2 0 0 1-8.2 8.2 8.7 8.7 0 0 1-3.4-.7L4 20.5l1.4-4.3A8.2 8.2 0 1 1 20.5 11.5Z"/></svg><span class="tab__label">일본어</span></button>
+</nav>
+
+<main class="main" id="main">
+
+  <!-- 일정 -->
+  <section class="panel" id="panel-schedule" data-panel="schedule" aria-labelledby="h-schedule">
+    <h2 class="panel__title" id="h-schedule">일정</h2>
+    <p class="panel__hint">Day를 고르고, 시간·할 일을 적어 추가하세요. 체크하면 완료로 저장됩니다.</p>
+    <div class="daychips" id="daychips" role="tablist" aria-label="날짜 선택"></div>
+    <div class="day-head" id="day-head"></div>
+    <ul class="list" id="schedule-list"></ul>
+    <form class="addform" id="schedule-form" autocomplete="off">
+      <input class="input input--time" id="schedule-time" type="time" aria-label="시간" />
+      <input class="input" id="schedule-title" type="text" placeholder="할 일 (예: 10:00 빅사이트 입장)" aria-label="할 일" required />
+      <button class="btn btn--add" type="submit" aria-label="일정 추가">＋</button>
+    </form>
+  </section>
+
+  <!-- 예약·패스 -->
+  <section class="panel" id="panel-bookings" data-panel="bookings" hidden aria-labelledby="h-bookings">
+    <h2 class="panel__title" id="h-bookings">예약·패스</h2>
+    <p class="panel__hint">확인된 예약은 채워 두었습니다. 비어 있는 칸은 항공권·숙소를 예약하며 직접 채우세요. 메모와 이미지(배지 PDF 캡처 등)도 붙일 수 있습니다.</p>
+    <div class="cards" id="bookings-list"></div>
+    <button class="btn btn--ghost btn--wide" id="btn-add-card" type="button">＋ 카드 추가</button>
+  </section>
+
+  <!-- 준비물 -->
+  <section class="panel" id="panel-packing" data-panel="packing" hidden aria-labelledby="h-packing">
+    <h2 class="panel__title" id="h-packing">준비물</h2>
+    <div class="progress" id="packing-progress">
+      <div class="progress__bar"><span id="packing-bar"></span></div>
+      <span class="progress__text" id="packing-count">0 / 0</span>
+    </div>
+    <div id="packing-list"></div>
+    <form class="addform" id="packing-form" autocomplete="off">
+      <select class="input input--select" id="packing-group" aria-label="분류"></select>
+      <input class="input" id="packing-title" type="text" placeholder="준비물 추가 (예: 명함 지갑)" aria-label="준비물" required />
+      <button class="btn btn--add" type="submit" aria-label="준비물 추가">＋</button>
+    </form>
+  </section>
+
+  <!-- 엔화 계산기 -->
+  <section class="panel" id="panel-fx" data-panel="fx" hidden aria-labelledby="h-fx">
+    <h2 class="panel__title" id="h-fx">엔화 계산기</h2>
+    <div class="fx">
+      <div class="fx__modes" role="group" aria-label="환산 방향">
+        <button class="fx__mode is-on" id="mode-jpy" type="button" aria-pressed="true">엔 → 원</button>
+        <button class="fx__mode" id="mode-krw" type="button" aria-pressed="false">원 → 엔</button>
+      </div>
+
+      <div class="fx__screen">
+        <p class="fx__in-label" id="fx-in-label">엔화 (JPY)</p>
+        <p class="fx__input" id="fx-input" aria-live="polite">0</p>
+        <div class="fx__out">
+          <p class="fx__out-label" id="fx-out-label">원화 (KRW)</p>
+          <p class="fx__result" id="fx-result" aria-live="polite">0원</p>
+        </div>
+      </div>
+
+      <div class="fx__chips" id="fx-chips">
+        <button class="pill" type="button" data-amount="1000">1,000¥</button>
+        <button class="pill" type="button" data-amount="3000">3,000¥</button>
+        <button class="pill" type="button" data-amount="5000">5,000¥</button>
+        <button class="pill" type="button" data-amount="10000">10,000¥</button>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key" type="button" data-key="7">7</button>
+        <button class="key" type="button" data-key="8">8</button>
+        <button class="key" type="button" data-key="9">9</button>
+        <button class="key key--fn" type="button" data-key="back" aria-label="한 자리 지우기">⌫</button>
+        <button class="key" type="button" data-key="4">4</button>
+        <button class="key" type="button" data-key="5">5</button>
+        <button class="key" type="button" data-key="6">6</button>
+        <button class="key key--fn" type="button" data-key="clear">C</button>
+        <button class="key" type="button" data-key="1">1</button>
+        <button class="key" type="button" data-key="2">2</button>
+        <button class="key" type="button" data-key="3">3</button>
+        <button class="key key--fn" type="button" data-key="000">000</button>
+        <button class="key key--wide" type="button" data-key="0">0</button>
+        <button class="key" type="button" data-key="00">00</button>
+      </div>
+
+      <label class="rate">
+        <span>적용 환율</span>
+        <span class="rate__field"><input id="rate-input" type="number" step="0.01" min="1" inputmode="decimal" aria-label="100엔당 원화 환율" /> <b>원 / 100엔</b></span>
+      </label>
+      <p class="rate__note" id="rate-note"></p>
+    </div>
+  </section>
+
+  <!-- 일본어 카드 -->
+  <section class="panel" id="panel-phrases" data-panel="phrases" hidden aria-labelledby="h-phrases">
+    <h2 class="panel__title" id="h-phrases">일본어 카드</h2>
+    <p class="panel__hint">카드를 누르면 화면 가득 큰 글씨로 열립니다. 상대방에게 그대로 보여주세요.</p>
+    <div class="daychips" id="phrase-cats" role="tablist" aria-label="상황 선택"></div>
+    <ul class="phrases" id="phrase-list"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>자료: Wellness Tokyo 2026 공식 사이트 · 구글 캘린더 · 노션 Wellness Tokyo 2026 참관 · Gmail(11/24 등록 확인)</p>
+    <p class="foot__actions">
+      <button class="linkbtn" id="btn-export" type="button">데이터 내보내기</button>
+      <span aria-hidden="true">·</span>
+      <button class="linkbtn linkbtn--danger" id="btn-reset" type="button">기본값으로 되돌리기</button>
+    </p>
+  </footer>
+</main>
+
+<!-- 크게 보기 오버레이 -->
+<div class="show" id="show" hidden role="dialog" aria-modal="true" aria-label="일본어 카드 크게 보기">
+  <div class="show__top">
+    <span class="show__cat" id="show-cat"></span>
+    <div class="show__tools">
+      <button class="show__tool" id="show-smaller" type="button" aria-label="글씨 작게">A−</button>
+      <button class="show__tool" id="show-bigger" type="button" aria-label="글씨 크게">A＋</button>
+      <button class="show__close" id="show-close" type="button">닫기</button>
+    </div>
+  </div>
+  <div class="show__body" id="show-body">
+    <p class="show__jp" id="show-jp"></p>
+    <p class="show__pron" id="show-pron"></p>
+    <p class="show__ko" id="show-ko"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
