@@ -3,9 +3,10 @@
 2026.12.09(수)~12.13(일) **Wellness Tokyo 2026 참관 도쿄 출장**을 위한 원페이지 PWA.
 설치하면 홈 화면에서 앱처럼 열리고, **인터넷이 없어도 100% 그대로 동작**합니다.
 
-- 앱 주소(GitHub Pages): `https://kylee2329-cpu.github.io/Tokyo-board/`
-- 저장소: `https://github.com/kylee2329-cpu/Tokyo-board`
-- 서브패스(`/Tokyo-board/`)에서도 안전하도록 모든 경로가 **상대 경로**입니다.
+- 저장소: `https://github.com/kylee2329-cpu/Tokyo-board` (main 브랜치에 push 완료)
+- 배포 주소(예정): `https://kylee2329-cpu.github.io/Tokyo-board/`
+  — 저장소 **Settings → Pages → Source: Deploy from a branch → `main` / `(root)` → Save** 를 한 번 켜면 위 주소로 열립니다.
+- 서브패스(`/Tokyo-board/`)에서도 안전하도록 모든 경로가 **상대 경로**입니다. `tools/check_subpath.py` 로 하위 경로 동작을 따로 확인합니다.
 
 ## 화면
 
@@ -54,6 +55,7 @@ python3 -m http.server 8080      # http://127.0.0.1:8080/
 
 ```bash
 python3 tools/verify.py          # PC 1440×900 + 모바일 390×844 E2E, 스크린샷 screenshots/
+python3 tools/check_subpath.py   # /Tokyo-board/ 하위 경로에서 매니페스트·SW·오프라인 확인
 ```
 
 58개 항목(탭 5개 전환, 일정 추가·완료, 예약번호 클립보드 복사, 준비물 체크, 환율 계산·수정,
