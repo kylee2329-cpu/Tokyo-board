@@ -2,7 +2,7 @@
  * 앱 셸 전체를 미리 캐시한다. 외부 요청은 원래도 없으므로 오프라인에서 100% 그대로 동작.
  * 모든 경로는 sw.js 기준 상대 경로 → GitHub Pages /Tokyo-board/ 같은 하위 경로에서도 안전.
  */
-const VERSION = 'v1.2.0';
+const VERSION = 'v1.2.1';
 const CACHE = `tokyo-board-${VERSION}`;
 
 const SHELL = [
@@ -12,11 +12,11 @@ const SHELL = [
   './js/data.v2.js',
   './js/app.v2.js',
   './manifest.webmanifest',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/icon-maskable-512.png',
-  './assets/icon-180.png',
-  './assets/favicon.png'
+  './assets/icon-192.png?v=2',
+  './assets/icon-512.png?v=2',
+  './assets/icon-maskable-512.png?v=2',
+  './assets/icon-180.png?v=2',
+  './assets/favicon.png?v=2'
 ];
 
 self.addEventListener('install', (event) => {
