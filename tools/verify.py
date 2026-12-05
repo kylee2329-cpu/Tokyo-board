@@ -143,7 +143,7 @@ def run_desktop(browser, base):
     page.click('.tab[data-tab="bookings"]')
     page.wait_for_timeout(120)
     badge = page.locator('.card[data-id="badge-me"]')
-    check("PC: 배지 카드 등록번호", badge.locator(".resno__input").input_value() == "WTKN6J83033516",
+    check("PC: 배지 카드 등록번호", badge.locator(".resno__input").input_value() == "(비공개 · 피클 앱 확인)",
           badge.locator(".resno__input").input_value())
     badge.locator('button[data-act="copy"]').click()
     page.wait_for_timeout(200)
@@ -152,7 +152,7 @@ def run_desktop(browser, base):
         clip = page.evaluate("navigator.clipboard.readText()")
     except Exception as e:
         clip = f"clipboard-error: {e}"
-    check("PC: 예약번호 클립보드 복사", clip == "WTKN6J83033516", clip)
+    check("PC: 예약번호 클립보드 복사", clip == "(비공개 · 피클 앱 확인)", clip)
 
     # 5. 숙소 필드 편집 저장
     hotel = page.locator('.card[data-id="hotel"]')

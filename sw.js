@@ -2,7 +2,7 @@
  * 앱 셸 전체를 미리 캐시한다. 외부 요청은 원래도 없으므로 오프라인에서 100% 그대로 동작.
  * 모든 경로는 sw.js 기준 상대 경로 → GitHub Pages /Tokyo-board/ 같은 하위 경로에서도 안전.
  */
-const VERSION = 'v1.3.0';
+const VERSION = 'v1.4.0';
 const CACHE = `tokyo-board-${VERSION}`;
 
 const SHELL = [
