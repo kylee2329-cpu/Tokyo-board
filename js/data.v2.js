@@ -63,7 +63,7 @@ const FX = {
 const DAYS = [
   { key: 'pre', label: '출국 전', sub: '~12/9' },
   { key: '2026-12-10', label: '12/10', sub: '목 · 출국' },
-  { key: '2026-12-11', label: '12/11', sub: '금 · 참관(마지막 날)' },
+  { key: '2026-12-11', label: '12/11', sub: '금 · 참관' },
   { key: '2026-12-12', label: '12/12', sub: '토 · 귀국' }
 ];
 
@@ -137,7 +137,8 @@ const SEED = {
         { label: '도착', value: '2026-12-12(토) 18:00 인천 T1' },
         { label: '공항 도착 권장', value: '13:05 (나리타 T2)' },
         { label: '탑승객', value: 'LEE SUNGGUN, MIN YOUNG' },
-        { label: '전자항공권', value: '884-2102544645 (LEE SUNGGUN) · 884-2102544646 (MIN YOUNG)' },
+        { label: '전자항공권 (LEE SUNGGUN)', value: '884-2102544645' },
+        { label: '전자항공권 (MIN YOUNG)', value: '884-2102544646' },
         { label: '플랫폼 예약번호', value: '1400831880058022' }
       ],
       note: '파라타항공 자체 6개월 제한 없음(1800-8877 확인). 운항 월·수·금·토·일 → 12/12(토) 정상 운항. 나리타 T2 13:05 도착 권장.'
