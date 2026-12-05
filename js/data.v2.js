@@ -1,36 +1,51 @@
 /* data.js — 보드 기본값 · 확인된 실제 자료
  *
- * 확인 출처
- *  · Wellness Tokyo 2026 공식: 2026.12.09(수)~12.11(금), 도쿄빅사이트 아리아케 GYM-EX
- *  · 노션 「Wellness Tokyo 2026 참관」: 10:00~17:00, 참관일 12/9·10, 준비물 체크리스트
- *  · Gmail 2026-11-24 등록 확인 메일: 등록번호 WTKN6J83033516, 로그인 ID 83033516
- *  · Gmail 2026-11-24 민영 부대표 배지 메일: 등록 ID 59989668
- *  · 구글 캘린더: 학점은행제 기말고사 12/10~12/13, 13주차 마감 12/6, 14주차 마감 12/13
- *  · 환율: exchangerate-api (2026-11-28 00:02 UTC) 1JPY = 8.37487 KRW
- *  · 날씨: Apple Weather, 도쿄 아리아케 2026-11-28 23:35 JST / 작년 12/10~12 실측
- *  · 출장 일정: 2026.12.10(목)~12.12(토) 2박 3일 — 사용자 정정 (종전 12/9~13안 폐기)
+ * 확인 출처 (2026-12-05 기준 최신)
+ *  · 항공권 발권 완료: 출국 2026-12-10(목) 트리니티항공 TW245 인천 T1 15:30 → 나리타 T2 17:55 (PNR QY5AY3)
+ *    귀국 2026-12-12(토) 파라타항공 WE504 나리타 T2 15:05 → 인천 T1 18:00 (PNR M99D25)
+ *    플랫폼 예약번호 1400831880058022 · 탑승객 LEE SUNGGUN / MIN YOUNG
+ *    전자항공권 884-2102544645(LEE SUNGGUN) · 884-2102544646(MIN YOUNG)
+ *  · 여권: 대한민국 일반여권 만료 2027-02-21 — 2026-12-05 트리니티항공(1688-8686)·파라타항공(1800-8877)
+ *    전화 확인. 자체 6개월 제한 없음(일본 외교부/대사관 기준 = 체류 기간 이상 잔여). 단 TW245는 인천공항 카운터 수속 필수.
+ *  · Wellness Tokyo 2026 공식: 2026.12.09(수)~12.11(금), 도쿄빅사이트 아리아케 GYM-EX, 10:00~17:00, 입장 무료·사전등록 필수
+ *    주최측 등록 확인 메일(2026-11-24 regist@tsoint.jp): 배지 날짜별 제한 문구 없음 → 12/11(마지막 날) 입장 가능
+ *  · 사전등록: 본인 WTKN6J83033516(로그인 ID 83033516) · 민영 59989668 (배지 PDF A4 컬러 인쇄/휴대폰 제시)
+ *  · 학점은행제 기말고사: 2026-12-10 00:00 ~ 12-13 23:59, 입장 마감 23시, 과목당 60분 · 8과목,
+ *    등록 PC(레노버·심플리 데스크탑)에서만 응시, 남은 등록 슬롯 1대
+ *  · 환율: exchangerate-api 2026-12-05 00:02 UTC · 100JPY = 820.69 KRW
+ *  · 날씨: Apple Weather 2026-12-05 10:06 JST 도쿄 아리아케 실황 + 출장 3일 예보
+ *  · 출장 일정: 2026.12.10(목)~12.12(토) 2박 3일 · 성인 2명 · 한국과 시차 없음(UTC+9)
  */
 
 const BOARD_META = {
   title: 'Wellness Tokyo',
   start: '2026-12-10',
   end: '2026-12-12',
+  span: '2박 3일 · 성인 2명',
   venue: '도쿄빅사이트 아리아케 GYM-EX',
   venueAddress: '도쿄도 고토구 아리아케 3-11-1 (135-0063)',
   venueAccess: '유리카모메 도쿄빅사이트역 도보 3분 · 린카이선 국제전시장역 도보 7분',
+  hours: '10:00~17:00 · 입장 무료 · 사전등록 필수',
   official: 'https://wellnesstokyo.com/en/',
-  contact: 'overseas@tso-int.co.jp · +81-3-5363-1701'
+  contact: 'overseas@tso-int.co.jp · +81-3-5363-1701',
+  timezone: '한국과 시차 없음 (UTC+9)'
 };
 
 const WEATHER = {
   place: '도쿄 아리아케',
-  observed: '2026-11-28 23:35 JST',
-  temp: 14,
-  feels: 9,
+  observed: '2026-12-05 10:06 JST',
+  temp: 12,
+  feels: 14,
   cond: '대체로 맑음',
-  humidity: 69,
-  wind: '서풍 19km/h',
-  /* 작년 같은 날 실제 날씨 (Apple Weather 실측) — 출장 3일 */
+  humidity: 63,
+  wind: '북풍 5km/h',
+  /* 출장 3일 예보 (Apple Weather, 2026-12-05 조회) */
+  days: [
+    { date: '12/10', wd: '목', cond: '비', hi: 10, lo: 5, pop: 92 },
+    { date: '12/11', wd: '금', cond: '이슬비', hi: 11, lo: 5, pop: 73 },
+    { date: '12/12', wd: '토', cond: '비', hi: 11, lo: 8, pop: 75 }
+  ],
+  /* 작년 같은 날 실제 날씨 (참고) */
   lastYear: [
     { date: '12/10', wd: '수', cond: '맑음', hi: 13, lo: 5, pop: 0 },
     { date: '12/11', wd: '목', cond: '구름 조금', hi: 16, lo: 6, pop: 0 },
@@ -40,70 +55,92 @@ const WEATHER = {
 };
 
 const FX = {
-  ratePer100: 837.49,     // 100엔당 원
-  updated: '2026-11-28',
+  ratePer100: 820.69,     // 100엔당 원
+  updated: '2026-12-05',
   source: 'exchangerate-api 기준값 · 오프라인에서도 이 값으로 계산'
 };
 
 const DAYS = [
   { key: 'pre', label: '출국 전', sub: '~12/9' },
-  { key: '2026-12-10', label: '12/10', sub: '목 · 출국/전시' },
-  { key: '2026-12-11', label: '12/11', sub: '금 · 전시/미팅' },
+  { key: '2026-12-10', label: '12/10', sub: '목 · 출국' },
+  { key: '2026-12-11', label: '12/11', sub: '금 · 참관(마지막 날)' },
   { key: '2026-12-12', label: '12/12', sub: '토 · 귀국' }
 ];
 
 const SEED = {
-  version: 2,
+  version: 3,
   fx: { ratePer100: FX.ratePer100, updated: FX.updated },
   schedule: [
-    { day: 'pre', time: '', title: '학점은행제 기말고사 — 출국 전에 응시 가능한 과목 먼저 보기 (12/10~13과 겹침)', done: false },
+    /* ── 출국 전 ── */
+    { day: 'pre', time: '', title: '✈️ 항공권 발권 완료 — 12/10 트리니티 TW245(15:30 인천 T1 → 17:55 나리타 T2) · 12/12 파라타 WE504(15:05 나리타 T2 → 18:00 인천 T1) · PNR QY5AY3 / M99D25', done: true },
+    { day: 'pre', time: '', title: '🛂 여권 확인 완료 — 만료 2027-02-21(대한민국 일반여권) · 트리니티(1688-8686)·파라타(1800-8877) 자체 6개월 제한 없음 확인 · TW245는 인천 카운터 수속 필수', done: true },
+    { day: 'pre', time: '', title: '숙소 예약 — 12/10 체크인 ~ 12/12 체크아웃 2박 · 성인 2명 (아직 미정)', done: false },
+    { day: 'pre', time: '', title: '학점은행제 기말고사 — 12/10 오전(공항 13:30 도착 전)에 응시 가능한 과목 먼저 보기 (과목당 60분 · 입장 마감 12/13 23시)', done: false },
     { day: 'pre', time: '', title: '레노버 노트북에 범용공동인증서 설치·시험 환경 점검 (등록 PC 2대, 남은 슬롯 1대)', done: false },
     { day: 'pre', time: '', title: '12/6(일) 13주차 강의 출석 마감', done: false },
-    { day: 'pre', time: '', title: '항공권(12/10 출국)·숙소(12/10~12/12 2박) 예약 → 예약·패스 탭에 입력', done: false },
-    { day: 'pre', time: '', title: '배지 참관일 확인 — 12/11 마지막 날 입장 가능한지 주최 측에 문의', done: false },
-    { day: 'pre', time: '', title: 'eSIM 준비 · 돼지코(A타입 100V) · 배지 PDF A4 컬러 인쇄', done: false },
+    { day: 'pre', time: '', title: '배지 PDF A4 컬러 인쇄 · 휴대폰 저장 — 본인 WTKN6J83033516 · 민영 59989668 (날짜 제한 없음 → 12/11 입장 가능)', done: false },
+    { day: 'pre', time: '', title: 'eSIM 준비 · 돼지코(A타입 100V) · 보조배터리', done: false },
     { day: 'pre', time: '', title: '엔화 환전 · 스이카/교통권 결제 수단 확인', done: false },
 
-    { day: '2026-12-10', time: '', title: '출국 — 인천 → 도쿄 (오전 출발 · 항공편·시간 미정)', done: false },
-    { day: '2026-12-10', time: '', title: '입국 심사 · 숙소 체크인 (짐 맡기고 바로 전시장으로)', done: false },
-    { day: '2026-12-10', time: '10:00', title: 'Wellness Tokyo 2026 Day 2 참관 — 아리아케 GYM-EX (10:00~17:00, 배지 지참)', done: false },
-    { day: '2026-12-10', time: '13:00', title: '관심 부스 상담 · 명함 교환 (스킨케어·이너뷰티·안티에이징)', done: false },
-    { day: '2026-12-10', time: '17:00', title: '전시 마감 · 자료 정리', done: false },
-    { day: '2026-12-10', time: '21:00', title: '기말고사 응시 시간 확보 (과목당 60분)', done: false },
+    /* ── 12/10 (목) 출국 ── */
+    { day: '2026-12-10', time: '08:00', title: '기말고사 응시(선택) — 과목당 60분, 11:00까지 마치고 공항으로 출발', done: false },
+    { day: '2026-12-10', time: '11:30', title: '인천공항 T1으로 출발 (13:30 도착 목표)', done: false },
+    { day: '2026-12-10', time: '13:30', title: '인천공항 T1 도착 · 트리니티항공 카운터 수속 필수 (온라인 체크인 대신 카운터)', done: false },
+    { day: '2026-12-10', time: '15:30', title: '✈️ TW245 인천 T1 출발 (PNR QY5AY3 · 탑승객 LEE SUNGGUN·MIN YOUNG)', done: false },
+    { day: '2026-12-10', time: '17:55', title: '나리타 T2 도착 · 입국 심사·수하물', done: false },
+    { day: '2026-12-10', time: '19:00', title: '나리타 T2 → 숙소 이동 (스카이라이너/나리타익스프레스 · 소요 시간은 당일 확인)', done: false },
+    { day: '2026-12-10', time: '20:30', title: '숙소 체크인 · 저녁', done: false },
+    { day: '2026-12-10', time: '22:00', title: '기말고사 응시 (과목당 60분)', done: false },
 
-    { day: '2026-12-11', time: '10:00', title: 'Wellness Tokyo 2026 마지막 날 — 참관 · 바이어/부스 미팅 (10:00~17:00)', done: false },
+    /* ── 12/11 (금) 유일한 참관일 ── */
+    { day: '2026-12-11', time: '08:30', title: '조식 · 배지·명함·회사 소개서 챙기기', done: false },
+    { day: '2026-12-11', time: '09:40', title: '숙소 → 도쿄빅사이트 아리아케 GYM-EX 이동 (유리카모메 도쿄빅사이트역 도보 3분)', done: false },
+    { day: '2026-12-11', time: '10:00', title: 'Wellness Tokyo 2026 참관 — 유일한 참관일 · 마지막 날 (10:00~17:00 · 배지 지참)', done: false },
+    { day: '2026-12-11', time: '13:00', title: '관심 부스 상담 · 명함 교환 (스킨케어·이너뷰티·안티에이징)', done: false },
     { day: '2026-12-11', time: '14:00', title: '관심 기업 후속 미팅 · 회사 소개서 전달', done: false },
+    { day: '2026-12-11', time: '17:00', title: '전시 마감 · 자료 정리', done: false },
     { day: '2026-12-11', time: '20:00', title: '기말고사 응시 (과목당 60분)', done: false },
 
-    { day: '2026-12-12', time: '', title: '체크아웃 · 공항 이동 (짐은 프런트 보관)', done: false },
-    { day: '2026-12-12', time: '', title: '귀국 — 도쿄 → 인천 (항공편·시간 미정)', done: false },
-    { day: '2026-12-12', time: '', title: '배지·자료·영수증 정리', done: false },
-    { day: '2026-12-12', time: '', title: '⚠️ 귀국 후 12/13(일) 학점은행제 14주차 마감 · 기말고사 남은 과목 최종 마감 — 오늘 안에 정리', done: false }
+    /* ── 12/12 (토) 귀국 ── */
+    { day: '2026-12-12', time: '10:00', title: '체크아웃 (짐은 프런트 보관 또는 공항으로 바로)', done: false },
+    { day: '2026-12-12', time: '11:20', title: '나리타 T2로 이동 — 13:05 도착 목표', done: false },
+    { day: '2026-12-12', time: '13:05', title: '나리타 T2 도착 · 체크인·수속', done: false },
+    { day: '2026-12-12', time: '15:05', title: '✈️ WE504 나리타 T2 출발 → 18:00 인천 T1 도착 (PNR M99D25)', done: false },
+    { day: '2026-12-12', time: '19:00', title: '입국·수하물 · 귀가', done: false },
+    { day: '2026-12-12', time: '21:00', title: '기말고사 응시 — 남은 과목 (과목당 60분)', done: false },
+    { day: '2026-12-12', time: '23:00', title: '⚠️ 내일(12/13) 23:00 기말고사 입장 마감 · 14주차 마감 — 남은 과목 오늘 밤·내일 안에 마무리', done: false }
   ],
   bookings: [
     {
       id: 'flight-out',
-      title: '✈️ 항공권 · 출국',
-      resNo: '',
+      title: '✈️ 항공권 · 출국 (12/10 목)',
+      resNo: 'QY5AY3',
       fields: [
-        { label: '구간', value: '인천 → 도쿄 (나리타/하네다 미정)' },
-        { label: '항공사 · 편명', value: '' },
-        { label: '출발', value: '2026-12-10 · 시간 미정 (오전)' },
-        { label: '도착', value: '' }
+        { label: '항공사 · 편명', value: '트리니티항공 TW245' },
+        { label: '구간', value: '인천 T1 → 나리타 T2' },
+        { label: '출발', value: '2026-12-10(목) 15:30 인천 T1' },
+        { label: '도착', value: '2026-12-10(목) 17:55 나리타 T2' },
+        { label: '공항 도착 권장', value: '13:30 (인천공항 카운터 수속 필수)' },
+        { label: '탑승객', value: 'LEE SUNGGUN, MIN YOUNG' },
+        { label: '플랫폼 예약번호', value: '1400831880058022' }
       ],
-      note: ''
+      note: '여권 만료 2027-02-21 기준 트리니티항공 자체 6개월 제한 없음(1688-8686 확인). 다만 이 편은 온라인 체크인 대신 인천공항 카운터 수속이 필수 — 13:30까지 T1 도착. 매일 운항. 위탁수하물·좌석은 발권처(플랫폼)에서 확인.'
     },
     {
       id: 'flight-in',
-      title: '✈️ 항공권 · 귀국',
-      resNo: '',
+      title: '✈️ 항공권 · 귀국 (12/12 토)',
+      resNo: 'M99D25',
       fields: [
-        { label: '구간', value: '도쿄 → 인천' },
-        { label: '항공사 · 편명', value: '' },
-        { label: '출발', value: '2026-12-12 · 시간 미정' },
-        { label: '도착', value: '' }
+        { label: '항공사 · 편명', value: '파라타항공 WE504' },
+        { label: '구간', value: '나리타 T2 → 인천 T1' },
+        { label: '출발', value: '2026-12-12(토) 15:05 나리타 T2' },
+        { label: '도착', value: '2026-12-12(토) 18:00 인천 T1' },
+        { label: '공항 도착 권장', value: '13:05 (나리타 T2)' },
+        { label: '탑승객', value: 'LEE SUNGGUN, MIN YOUNG' },
+        { label: '전자항공권', value: '884-2102544645 (LEE SUNGGUN) · 884-2102544646 (MIN YOUNG)' },
+        { label: '플랫폼 예약번호', value: '1400831880058022' }
       ],
-      note: ''
+      note: '파라타항공 자체 6개월 제한 없음(1800-8877 확인). 운항 월·수·금·토·일 → 12/12(토) 정상 운항. 나리타 T2 13:05 도착 권장.'
     },
     {
       id: 'hotel',
@@ -112,10 +149,24 @@ const SEED = {
       fields: [
         { label: '숙소명', value: '' },
         { label: '주소', value: '' },
-        { label: '체크인', value: '2026-12-10' },
-        { label: '체크아웃', value: '2026-12-12' }
+        { label: '체크인', value: '2026-12-10 (목)' },
+        { label: '체크아웃', value: '2026-12-12 (토) · 2박' },
+        { label: '인원', value: '성인 2명 (이성근 대표 · 민영 부대표)' }
       ],
-      note: '예약하면 여기에 예약번호·조식 여부·전시장까지 이동 시간을 적어 두세요.'
+      note: '아직 미정. 예약하면 여기에 예약번호·조식 여부·전시장까지 이동 시간을 적어 두세요. 후보 조사는 2026-11-15 기준(당시 3박·요금 상이)이라 요금·잔여는 재확인 필요.'
+    },
+    {
+      id: 'passport',
+      title: '🛂 여권 (2인)',
+      resNo: '',
+      fields: [
+        { label: '종류', value: '대한민국 일반여권' },
+        { label: '만료일', value: '2027-02-21' },
+        { label: '일본 입국 기준', value: '체류 기간 이상 잔여 — 충족' },
+        { label: '항공사 확인', value: '트리니티 1688-8686 · 파라타 1800-8877 (자체 6개월 제한 없음, 2026-12-05)' },
+        { label: '유의', value: 'TW245는 인천공항 카운터 수속 필수 — 13:30 도착' }
+      ],
+      note: '항공사 상담원이 \"대사관 확인\"을 언급했지만, 일본 외교부/주한일본대사관 기준(체류 기간 이상 잔여)으로 이미 충족돼 별도 확인은 필요 없습니다. 여권 사본·사진을 휴대폰에 저장해 두면 분실 시 편합니다.'
     },
     {
       id: 'badge-me',
@@ -123,22 +174,35 @@ const SEED = {
       resNo: 'WTKN6J83033516',
       fields: [
         { label: '등록자', value: 'Sunggun Lee / SSEOUL Co., Ltd.' },
-        { label: '참관', value: '등록 12/09(수)~12/10(목) → 12/10(목) 참관' },
-        { label: '장소', value: '도쿄빅사이트 아리아케 GYM-EX' },
+        { label: '참관', value: '사전등록 12/9(수)~12/11(금) · 12/11(금) 하루 참관' },
+        { label: '장소', value: '도쿄빅사이트 아리아케 GYM-EX (10:00~17:00)' },
         { label: '로그인 ID', value: '83033516' }
       ],
-      note: '사전등록·배지 발급 완료. A4 컬러 인쇄해 배지홀더에 넣고 입장. 인쇄가 어려우면 마이페이지에서 QR을 열어 현장 배지 데스크에 보여주기. 마이페이지 비밀번호는 11/24 등록 안내 메일(regist@tsoint.jp)에 있습니다. ⚠️ 등록 참관기간이 12/9~12/10이라 12/11(마지막 날) 입장은 주최 측(overseas@tso-int.co.jp)에 확인이 필요합니다.'
+      note: '사전등록·배지 발급 완료. 마이페이지에서 배지 PDF를 A4 컬러로 인쇄해 배지홀더에 넣거나 휴대폰 화면으로 제시. 주최측 안내에 날짜별 제한 문구가 없어 12/11(마지막 날) 입장에 문제 없습니다. 마이페이지 비밀번호는 11/24 등록 안내 메일(regist@tsoint.jp)에 있습니다.'
     },
     {
       id: 'badge-min',
       title: '🎫 민영 부대표 배지',
       resNo: '59989668',
       fields: [
-        { label: '참관', value: '등록 12/09(수) — 12/10 참관 가능 여부 확인' },
+        { label: '참관', value: '사전등록 완료 · 12/11(금) 함께 참관' },
         { label: '장소', value: '도쿄빅사이트 아리아케 GYM-EX' },
         { label: '배지 PDF', value: 'Wellness_Tokyo_2026_Visitor_Badge_Young_Min.pdf (11/24 메일 첨부)' }
       ],
-      note: '무료 동반 참관 등록 완료. 전용 배지 PDF를 A4 컬러로 인쇄해 지참. ⚠️ 등록 참관일이 12/9(수)라서 12/10(목) 입장 가능 여부는 본인 배지 데스크에서 함께 확인하세요.'
+      note: '무료 동반 참관 등록 완료. 전용 배지 PDF를 A4 컬러로 인쇄해 지참(또는 휴대폰 제시). 12/11(금) 하루 참관.'
+    },
+    {
+      id: 'exam',
+      title: '🎓 학점은행제 기말고사 (8과목)',
+      resNo: '',
+      fields: [
+        { label: '응시기간', value: '2026-12-10 00:00 ~ 12-13 23:59' },
+        { label: '입장 마감', value: '매일 23:00 (마지막 날 12/13 23:00)' },
+        { label: '과목당', value: '60분 · 8과목' },
+        { label: '응시 PC', value: '레노버 노트북 (등록 PC) + 범용공동인증서' },
+        { label: '가능한 시간', value: '12/10 오전 · 12/10 밤 · 12/11 밤 · 12/12 18:00 이후 · 12/13' }
+      ],
+      note: '등록 PC는 레노버(2026-08-22)·심플리 데스크탑(2026-08-31) 2대이고 남은 등록 슬롯은 1대뿐이라 레노버를 그대로 가져가 응시하는 편이 안전합니다. 출국 전 테스트 응시로 환경 점검.'
     },
     {
       id: 'transit',
@@ -146,10 +210,11 @@ const SEED = {
       resNo: '',
       fields: [
         { label: '스이카 / 파스모', value: '' },
-        { label: '나리타익스프레스 · 스카이라이너', value: '' },
-        { label: '전시장 가는 길', value: '유리카모메 도쿄빅사이트역 3분 · 린카이선 국제전시장역 7분' }
+        { label: '나리타 T2 → 시내', value: '스카이라이너 · 나리타익스프레스 (소요·요금은 당일 확인)' },
+        { label: '전시장 가는 길', value: '유리카모메 도쿄빅사이트역 도보 3분 · 린카이선 국제전시장역 도보 7분' },
+        { label: '공항 도착 권장', value: '출국 13:30 (인천 T1) · 귀국 13:05 (나리타 T2)' }
       ],
-      note: '공항→숙소, 숙소→빅사이트 소요 시간을 적어 두면 아침 이동이 편합니다.'
+      note: '나리타 T2 → 시내 → 유리카모메/린카이선 순으로 이동합니다. 구간 소요 시간은 당일 지도 앱에서 확인해 역·환승을 정하세요.'
     },
     {
       id: 'esim',
@@ -164,10 +229,10 @@ const SEED = {
     }
   ],
   packing: [
-    { group: '서류·필수', text: '여권 (유효기간 6개월 이상 확인)', done: false },
-    { group: '서류·필수', text: '항공권 e-티켓 · 탑승권', done: false },
+    { group: '서류·필수', text: '여권 (만료 2027-02-21 · 항공사 확인 완료, 자체 6개월 제한 없음)', done: false },
+    { group: '서류·필수', text: '항공권 e-티켓 · 탑승권 (출국 PNR QY5AY3 / 귀국 M99D25)', done: false },
     { group: '서류·필수', text: '숙소 예약 확인서', done: false },
-    { group: '서류·필수', text: 'Wellness Tokyo 배지 PDF (A4 컬러 인쇄)' , done: false },
+    { group: '서류·필수', text: 'Wellness Tokyo 배지 PDF A4 컬러 인쇄 (본인·민영)' , done: false },
     { group: '서류·필수', text: '여행자보험 증서', done: false },
     { group: '서류·필수', text: '명함 (넉넉히)', done: false },
 
@@ -181,10 +246,10 @@ const SEED = {
     { group: '전원·통신', text: 'USB-C 케이블 · 멀티 충전기', done: false },
     { group: '전원·통신', text: 'eSIM 설치 · QR 저장', done: false },
 
-    { group: '겨울 도쿄', text: '패딩·코트 (12월 초 최고 11~13℃)', done: false },
+    { group: '겨울 도쿄', text: '패딩·코트 (출장 3일 5~11℃ 예보)', done: false },
     { group: '겨울 도쿄', text: '히트텍 · 보온 양말', done: false },
     { group: '겨울 도쿄', text: '목도리 · 장갑', done: false },
-    { group: '겨울 도쿄', text: '접이식 우산', done: false },
+    { group: '겨울 도쿄', text: '접이식 우산 (12/10 비 92% · 12/12 비 75% 예보)', done: false },
     { group: '겨울 도쿄', text: '립밤 · 핸드크림', done: false },
 
     { group: '출장', text: '전시회 명찰 · 배지홀더', done: false },
@@ -195,7 +260,7 @@ const SEED = {
     { group: '상비약', text: '감기약 · 소화제 · 진통제', done: false },
     { group: '상비약', text: '밴드 · 마스크', done: false },
 
-    { group: '금전', text: '엔화 현금 (환전)', done: false },
+    { group: '금전', text: '엔화 현금 (환전 · 100엔 820.69원 기준)', done: false },
     { group: '금전', text: '트래블월렛·해외결제 카드', done: false },
     { group: '금전', text: '스이카 (모바일 또는 실물)', done: false }
   ]

@@ -13,18 +13,114 @@
   /* ── 저장소 ─────────────────────────────── */
   let state;
 
+  /* v2 시드에 있던 일정 제목 — v3에서 내용이 바뀐 항목만 교체한다.
+     사용자가 직접 추가한 일정은 이 목록에 없으므로 그대로 남는다. */
+  const LEGACY_SCHEDULE_TITLES = [
+    '학점은행제 기말고사 — 출국 전에 응시 가능한 과목 먼저 보기 (12/10~13과 겹침)',
+    '레노버 노트북에 범용공동인증서 설치·시험 환경 점검 (등록 PC 2대, 남은 슬롯 1대)',
+    '12/6(일) 13주차 강의 출석 마감',
+    '항공권(12/10 출국)·숙소(12/10~12/12 2박) 예약 → 예약·패스 탭에 입력',
+    '배지 참관일 확인 — 12/11 마지막 날 입장 가능한지 주최 측에 문의',
+    'eSIM 준비 · 돼지코(A타입 100V) · 배지 PDF A4 컬러 인쇄',
+    '엔화 환전 · 스이카/교통권 결제 수단 확인',
+    '출국 — 인천 → 도쿄 (오전 출발 · 항공편·시간 미정)',
+    '입국 심사 · 숙소 체크인 (짐 맡기고 바로 전시장으로)',
+    'Wellness Tokyo 2026 Day 2 참관 — 아리아케 GYM-EX (10:00~17:00, 배지 지참)',
+    '관심 부스 상담 · 명함 교환 (스킨케어·이너뷰티·안티에이징)',
+    '전시 마감 · 자료 정리',
+    '기말고사 응시 시간 확보 (과목당 60분)',
+    'Wellness Tokyo 2026 마지막 날 — 참관 · 바이어/부스 미팅 (10:00~17:00)',
+    '관심 기업 후속 미팅 · 회사 소개서 전달',
+    '기말고사 응시 (과목당 60분)',
+    '체크아웃 · 공항 이동 (짐은 프런트 보관)',
+    '귀국 — 도쿄 → 인천 (항공편·시간 미정)',
+    '배지·자료·영수증 정리',
+    '⚠️ 귀국 후 12/13(일) 학점은행제 14주차 마감 · 기말고사 남은 과목 최종 마감 — 오늘 안에 정리'
+  ];
+
+  /* v2 준비물 문구 → v3 문구 (같은 항목이 두 줄로 남지 않게) */
+  const PACKING_REMAP = {
+    '여권 (유효기간 6개월 이상 확인)': '여권 (만료 2027-02-21 · 항공사 확인 완료, 자체 6개월 제한 없음)',
+    '항공권 e-티켓 · 탑승권': '항공권 e-티켓 · 탑승권 (출국 PNR QY5AY3 / 귀국 M99D25)',
+    'Wellness Tokyo 배지 PDF (A4 컬러 인쇄)': 'Wellness Tokyo 배지 PDF A4 컬러 인쇄 (본인·민영)',
+    '패딩·코트 (12월 초 최고 11~13℃)': '패딩·코트 (출장 3일 5~11℃ 예보)',
+    '접이식 우산': '접이식 우산 (12/10 비 92% · 12/12 비 75% 예보)',
+    '엔화 현금 (환전)': '엔화 현금 (환전 · 100엔 820.69원 기준)'
+  };
+
+  /* v2 시드의 메모 문구 — 사용자가 직접 쓴 메모는 덮어쓰지 않는다. */
+  const V2_NOTE_PREFIXES = [
+    '예약하면 여기에',
+    '공항→숙소',
+    '출국 전에 설치',
+    '사전등록·배지 발급 완료',
+    '무료 동반 참관 등록 완료'
+  ];
+  const isSeedNote = (note) => {
+    const t = (note || '').trim();
+    return !t || V2_NOTE_PREFIXES.some((p) => t.startsWith(p));
+  };
+
+  /* 예전에 저장된 보드(v2)를 확정 내용(v3)으로 옮긴다 — 사용자가 추가한 일정·체크·입력값·이미지는 남긴다. */
+  function migrateV2toV3(s) {
+    const legacy = new Set(LEGACY_SCHEDULE_TITLES);
+    s.schedule = (s.schedule || []).filter((it) => !legacy.has(it.title));
+
+    const keyOf = (it) => `${it.day || 'pre'}|${it.time || ''}|${it.title}`;
+    const have = new Set(s.schedule.map(keyOf));
+    SEED.schedule.forEach((it) => {
+      const k = keyOf(it);
+      if (!have.has(k)) { s.schedule.push(clone(it)); have.add(k); }
+    });
+
+    /* 항공권은 확정값으로 채우고, 숙소처럼 시드가 빈 칸은 사용자가 적은 값을 남긴다. */
+    const mergeFields = (oldFields, seedFields) => seedFields.map((f, i) => {
+      const old = (oldFields || []).find((x) => x.label === f.label) || (oldFields || [])[i];
+      return { label: f.label, value: f.value || (old && old.value) || '' };
+    });
+
+    s.bookings = (s.bookings || []).map((b) => {
+      const src = SEED.bookings.find((x) => x.id === b.id);
+      if (!src) return b;
+      const note = (b.note || '').trim();
+      return {
+        ...b,
+        title: src.title,
+        resNo: src.resNo || b.resNo || '',
+        fields: mergeFields(b.fields, src.fields),
+        note: isSeedNote(note) ? src.note : b.note,
+        img: b.img || null
+      };
+    });
+    SEED.bookings.forEach((src) => {
+      if (!s.bookings.some((b) => b.id === src.id)) s.bookings.push({ ...clone(src), img: null });
+    });
+
+    s.packing = (s.packing || []).map((it) => (PACKING_REMAP[it.text] ? { ...it, text: PACKING_REMAP[it.text] } : it));
+    const texts = new Set(s.packing.map((it) => it.text));
+    SEED.packing.forEach((it) => {
+      if (!texts.has(it.text)) { s.packing.push(clone(it)); texts.add(it.text); }
+    });
+
+    s.version = SEED.version;
+    return s;
+  }
+
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return fresh();
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return fresh();
-      return {
+      const merged = {
         ...fresh(),
         ...parsed,
         ui: { ...fresh().ui, ...(parsed.ui || {}) },
         fx: { ...fresh().fx, ...(parsed.fx || {}) }
       };
+      const from = Number(parsed.version) || 1;
+      if (from < SEED.version) return migrateV2toV3(merged);
+      return merged;
     } catch (e) {
       return fresh();
     }
@@ -115,17 +211,27 @@
 
     $('.chip--fx .chip__value').textContent = fmt(state.fx.ratePer100) + '원';
 
+    const days = (w.days && w.days.length) ? w.days : w.lastYear;
+    const wet = days.filter((d) => d.pop >= 50).map((d) => d.date);
     $('#forecast-now').innerHTML =
       `${w.observed} 기준, 도쿄는 <b>${w.temp}℃</b>(${w.cond}, 체감 ${w.feels}℃) · 습도 ${w.humidity}% · ${w.wind}. ` +
-      `겨울 출장이면 아침·밤 5℃ 안팎까지 내려갑니다.`;
+      (wet.length
+        ? `출장 기간(${wet.join('·')}) 비·이슬비 예보가 있어 <b>우산</b>과 젖어도 되는 신발을 챙기세요.`
+        : `출장 기간 강수 예보는 낮습니다.`);
 
-    $('#forecast-table').innerHTML = w.lastYear.map((d) => `
+    $('#forecast-table').innerHTML = days.map((d) => `
       <div class="forecast__row">
         <span class="forecast__date">${d.date}(${d.wd})</span>
         <span class="forecast__cond">${d.cond}</span>
         <span class="forecast__temp">${d.hi}° / ${d.lo}°</span>
         <span class="forecast__pop">${d.pop ? '강수 ' + d.pop + '%' : ''}</span>
-      </div>`).join('');
+      </div>`).join('') + (w.days && w.lastYear ? `
+      <div class="forecast__row">
+        <span class="forecast__date">작년 같은 때</span>
+        <span class="forecast__cond">${w.lastYear.map((d) => d.cond).join(' · ')}</span>
+        <span class="forecast__temp">${w.lastYear.map((d) => `${d.hi}°/${d.lo}°`).join(' · ')}</span>
+        <span class="forecast__pop"></span>
+      </div>` : '');
 
     $('#forecast-attr').innerHTML = `출처: ${w.attribution}`;
   }
